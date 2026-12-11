@@ -13,6 +13,8 @@ from pathlib import Path
 import pymupdf
 from PIL import Image
 
+SITE_URL = "https://gelslim5.github.io/geslim5_website/"
+
 
 def plain_tex(text):
     text = re.sub(r"\\cite\{[^}]*\}", "", text)
@@ -75,6 +77,8 @@ def main():
     with pymupdf.open(source / "main.pdf") as original:
         anonymous = pymupdf.open()
         anonymous.insert_pdf(original, links=False, annots=False)
+        for rect in anonymous[0].search_for("Project website"):
+            anonymous[0].insert_link({"kind": pymupdf.LINK_URI, "from": rect, "uri": SITE_URL})
         anonymous.set_metadata({"title": "GelSlim 5.0: Unifying Vision and Touch with a Single Fingertip Camera", "author": "Anonymous", "subject": "Anonymous manuscript for review"})
         text = "\n".join(page.get_text() for page in anonymous)
         for identifier in ["/media/", "ihsuan", "6a6a76066a688253972691e8", "6aa5e6fea29014ed11f297c5", "olp_"]:
